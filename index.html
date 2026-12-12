@@ -1,80 +1,23 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Lab Management System</title>
-  <link rel="stylesheet" href="css/login.css" />
   <link rel="stylesheet" href="css/auth.css">
 </head>
-
-<body>
-  <main class="page">
-    <section class="hero">
-      <div class="welcome">
-        <p>Welcome To</p>
-        <h1>Lab Management System</h1>
-      </div>
-
-      <form class="login-card" method="post">
-        <h2>Login</h2>
-
-        <div class="input-group"><select name="universityCode" aria-label="University" required><option value="">Loading universities...</option></select></div>
-
-        <div class="input-group">
-          <span class="input-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-            </svg>
-          </span>
-          <input type="text" name="user-id" placeholder="Student / Teacher / Staff ID"
-            aria-label="Student, Teacher, or Staff ID" required />
-        </div>
-
-        <div class="input-group">
-          <span class="input-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
-            </svg>
-          </span>
-          <input type="password" name="password" placeholder="Password" aria-label="Password" required />
-          <button type="button" class="toggle-password" aria-label="Show password">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-        </div>
-
-        <div class="form-options">
-          <label class="remember">
-            <input type="checkbox" name="remember" />
-            <span>Remember me</span>
-          </label>
-          <a href="forgot-password.html" class="forgot-link">Forgot Password</a>
-        </div>
-
-        <button type="submit" class="btn-login">Login</button>
-
-        <button type="button" class="btn-qr" id="scanQrBtn">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm11-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-4 3h2v2h-2v-2zm3 0h4v2h-4v-2z" />
-          </svg>
-          <span>Scan QR code</span>
-        </button>
-
-        <p class="signup-text">
-          Don't have an account? <a href="signup.html">Sign up</a>
-        </p>
-        <p class="demo" id="demo">Demo registration IDs: <b>2023831022</b> student · <b>TCH001</b> teacher · <b>LAB001</b> lab assistant.<br>Main Admin: <b>ADMIN001</b> / <b>Admin@12345</b>.<br>For local testing without SMTP, the OTP appears in the backend terminal.</p>
-      </form>
-    </section>
-  </main>
+<body class="auth">
+  <header class="title"><p>Welcome To</p><h1>Lab Management System</h1></header>
+  <form class="panel login login-card">
+    <h2>Login</h2>
+    <label class="box"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9M3.5 21c0-4 4-6.5 8.5-6.5s8.5 2.5 8.5 6.5z"/></svg><input type="text" name="user-id" placeholder="Student / Teacher / Staff ID" aria-label="Student, Teacher, or Staff ID" required></label>
+    <div class="box"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><input type="password" name="password" placeholder="Password" aria-label="Password" required><button type="button" class="toggle-password" aria-label="Show password"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5c6 0 10 7 10 7s-4 7-10 7S2 12 2 12s4-7 10-7m0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4"/></svg></button></div>
+    <div class="options"><label><input type="checkbox" name="remember">Remember me</label><a href="forgot-password.html"><u>Forgot Password</u></a></div>
+    <button type="submit" class="main-btn go">Login</button>
+    <button type="button" class="main-btn qr" id="scanQrBtn"><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zm2.500 2.500v3h3v-3zM13 3h8v8h-8zm2.500 2.500v3h3v-3zM3 13h8v8H3zm2.500 2.500v3h3v-3zM13 13h3v3h-3zm5 0h3v3h-3zm-2.500 2.500h3v3h-3zM13 18h3v3h-3zm5 0h3v3h-3z" fill-rule="evenodd"/></svg>Scan QR code</button>
+    <p class="switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+  </form>
+  <p class="demo" id="demo" hidden>Demo logins (password <b>password123</b>)<br><b>S-2201</b> student · <b>T-1001</b> teacher · <b>A-501</b> assistant</p>
   <script src="js/config.js"></script>
   <script src="js/mock/seed.js"></script>
   <script src="js/api/client.js"></script>
@@ -83,8 +26,8 @@
   <script src="js/api/issues.js"></script>
   <script src="js/api/requests.js"></script>
   <script src="js/components/ui.js"></script>
+  <script src="js/components/icons.js"></script>
   <script src="js/components/layout.js"></script>
   <script src="js/pages/login.js"></script>
 </body>
-
 </html>
