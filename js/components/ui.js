@@ -3,13 +3,14 @@
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const render = (v) => Array.isArray(v) ? v.map(render).join("") : v instanceof Safe ? v.s : v === null || v === undefined || v === false ? "" : esc(v);
   // html`...` escapes every value, so text typed by users can never run as code.
+  window.raw = (s) => new Safe(s); // only for fixed markup written by us
   window.html = (parts, ...values) => new Safe(parts.reduce((out, p, i) => out + p + (i < values.length ? render(values[i]) : ""), ""));
 
   const TONE = {
-    Working: "ok", Resolved: "ok", Closed: "ok", Confirmed: "ok", Completed: "ok", Approved: "ok", Endorsed: "ok", Connected: "ok", Active: "ok",
-    Reported: "warn", "Awaiting verification": "warn", Pending: "warn", "Pending approval": "warn", Submitted: "warn", Reopened: "warn",
+    Working: "ok", Resolved: "ok", Confirmed: "ok", Completed: "ok", Endorsed: "ok", Connected: "ok",
+    Reported: "warn", "Awaiting verification": "warn", Pending: "warn", "Pending approval": "warn", Submitted: "warn",
     "In process": "info", "In progress": "info", "In transit": "info", "In maintenance": "mnt",
-    "Not working": "bad", Rejected: "bad", Declined: "bad", "Not accepted": "bad", Disconnected: "bad", Inactive: "bad",
+    "Not working": "bad", Rejected: "bad", Declined: "bad", "Not accepted": "bad", Disconnected: "bad",
   };
   const badge = (s) => html`<span class="badge ${TONE[s] || ""}">${s}</span>`;
   const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });

@@ -48,7 +48,7 @@
       must(a.room === d.from && assetHelpers.statusOf(db, a) === "Working", tag + " is not available to move.");
       must(!db.movements.some((m) => ["Pending approval", "In transit"].includes(m.status) && m.tags.includes(tag)), tag + " is already in another request.");
     });
-    db.movements.unshift({ ...d, id: nextId(db.movements, `MOV-${new Date().getFullYear()}-`, 4), by: user.id, byName: user.name, status: "Pending approval", note: "", createdAt: stamp() });
+    db.movements.unshift({ ...d, id: nextId(db.movements, `MR-${new Date().getFullYear()}-`, 4), by: user.id, byName: user.name, status: "Pending approval", note: "", createdAt: stamp() });
   });
   API.movementAction = endpoint("POST", (id) => `/movements/${id}/actions`, (db, user, id, { action, note }) => {
     only(user, "assistant");
@@ -83,7 +83,7 @@
     only(user, "student", "teacher", "assistant");
     const a = assetHelpers.find(db, d.tag);
     must(d.part && d.proposed && d.reason, "Choose the part, name the new component and give a reason.");
-    db.recommendations.unshift({ ...d, tag: a.tag, room: a.room, id: nextId(db.recommendations, "REC-", 4), by: user.id, byName: user.name, status: "Submitted", response: "", supporters: [], createdAt: stamp() });
+    db.recommendations.unshift({ ...d, files: (d.files || []).map((f) => f.name || f), tag: a.tag, room: a.room, id: nextId(db.recommendations, "REC-", 4), by: user.id, byName: user.name, status: "Submitted", response: "", supporters: [], createdAt: stamp() });
   });
   API.supportRecommendation = endpoint("POST", (id) => `/recommendations/${id}/support`, (db, user, id) => {
     const r = db.recommendations.find((x) => x.id === id);

@@ -1,23 +1,46 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Lab Management System</title>
   <link rel="stylesheet" href="css/auth.css">
 </head>
+
 <body class="auth">
-  <header class="title"><p>Welcome To</p><h1>Lab Management System</h1></header>
+  <header class="title">
+    <p>Welcome To</p>
+    <h1>Lab Management System</h1>
+  </header>
   <form class="panel login login-card">
     <h2>Login</h2>
-    <label class="box"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9M3.5 21c0-4 4-6.5 8.5-6.5s8.5 2.5 8.5 6.5z"/></svg><input type="text" name="user-id" placeholder="Student / Teacher / Staff ID" aria-label="Student, Teacher, or Staff ID" required></label>
-    <div class="box"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><input type="password" name="password" placeholder="Password" aria-label="Password" required><button type="button" class="toggle-password" aria-label="Show password"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5c6 0 10 7 10 7s-4 7-10 7S2 12 2 12s4-7 10-7m0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4"/></svg></button></div>
-    <div class="options"><label><input type="checkbox" name="remember">Remember me</label><a href="forgot-password.html"><u>Forgot Password</u></a></div>
+    <label class="box"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"
+        aria-hidden="true">
+        <path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9M3.5 21c0-4 4-6.5 8.5-6.5s8.5 2.5 8.5 6.5z" />
+      </svg><input type="text" name="user-id" placeholder="Student / Teacher / Staff ID"
+        aria-label="Student, Teacher, or Staff ID" required></label>
+    <div class="box"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2 0h6V7a3 3 0 0 0-6 0z" />
+      </svg><input type="password" name="password" placeholder="Password" aria-label="Password" required><button
+        type="button" class="toggle-password" aria-label="Show password"><svg class="ic" width="32" height="32"
+          viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 5c6 0 10 7 10 7s-4 7-10 7S2 12 2 12s4-7 10-7m0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4" />
+        </svg></button></div>
+    <div class="options"><label><input type="checkbox" name="remember">Remember me</label><a
+        href="forgot-password.html"><u>Forgot Password</u></a></div>
     <button type="submit" class="main-btn go">Login</button>
-    <button type="button" class="main-btn qr" id="scanQrBtn"><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zm2.500 2.500v3h3v-3zM13 3h8v8h-8zm2.500 2.500v3h3v-3zM3 13h8v8H3zm2.500 2.500v3h3v-3zM13 13h3v3h-3zm5 0h3v3h-3zm-2.500 2.500h3v3h-3zM13 18h3v3h-3zm5 0h3v3h-3z" fill-rule="evenodd"/></svg>Scan QR code</button>
+    <button type="button" class="main-btn qr" id="scanQrBtn"><svg class="ic" width="44" height="44" viewBox="0 0 24 24"
+        fill="currentColor" aria-hidden="true">
+        <path
+          d="M3 3h8v8H3zm2.500 2.500v3h3v-3zM13 3h8v8h-8zm2.500 2.500v3h3v-3zM3 13h8v8H3zm2.500 2.500v3h3v-3zM13 13h3v3h-3zm5 0h3v3h-3zm-2.500 2.500h3v3h-3zM13 18h3v3h-3zm5 0h3v3h-3z"
+          fill-rule="evenodd" />
+      </svg>Scan QR code</button>
     <p class="switch">Don't have an account? <a href="signup.html">Sign up</a></p>
   </form>
-  <p class="demo" id="demo" hidden>Demo logins (password <b>password123</b>)<br><b>S-2201</b> student · <b>T-1001</b> teacher · <b>A-501</b> assistant</p>
+  <p class="demo" id="demo" hidden>Demo logins (password <b>password123</b>)<br><b>S-2201</b> student · <b>T-1001</b>
+    teacher · <b>A-501</b> assistant</p>
   <script src="js/config.js"></script>
   <script src="js/mock/seed.js"></script>
   <script src="js/api/client.js"></script>
@@ -30,4 +53,5 @@
   <script src="js/components/layout.js"></script>
   <script src="js/pages/login.js"></script>
 </body>
+
 </html>

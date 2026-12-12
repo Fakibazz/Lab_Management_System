@@ -33,6 +33,8 @@
   API.getAssets = endpoint("GET", (f = {}) => "/assets?" + new URLSearchParams(f), (db, _, f = {}) =>
     db.assets.filter((a) => (!f.room || a.room === f.room) && (!f.type || a.type === f.type)).map((a) => view(db, a)));
   API.getAsset = endpoint("GET", (tag) => "/assets/" + encodeURIComponent(tag), (db, _, tag) => view(db, find(db, tag)));
+  // What a scanned QR label shows to someone who is not signed in.
+  API.getPublicAsset = endpoint("GET", (tag) => "/public/assets/" + encodeURIComponent(tag), (db, _, tag) => view(db, find(db, tag)));
   API.getHistory = endpoint("GET", (tag) => "/history" + (tag ? "?tag=" + encodeURIComponent(tag) : ""), (db, _, tag) =>
     db.history.filter((h) => !tag || h.tag === tag));
 

@@ -1,7 +1,7 @@
 Layout.page(async (main) => {
   const rooms = (await API.getRooms()).filter((r) => r.active);
   const today = new Date().toLocaleDateString("en-CA");
-  main.innerHTML = html`<a href="${UI.link("pages/reservations/index.html")}">← Reservations</a><div><h1>Reserve a room for a lab exam</h1><p class="muted">The lab assistant will confirm your request.</p></div>
+  main.innerHTML = html`<a href="${UI.link("pages/reservations/index.html")}">← Reservations</a><div><h1>Reserve a room for a lab exam</h1><p class="sub">The lab assistant will confirm your request.</p></div>
     <section class="cols"><form class="card"><div class="fields">
       <label class="field full">Course / exam name *<input name="course" required></label>
       <label class="field">Room *<select name="room">${rooms.map((r) => html`<option value="${r.id}" ${r.id === UI.param("room") ? html`selected` : ""}>Room ${r.id} · ${r.name}</option>`)}</select></label>
@@ -10,7 +10,7 @@ Layout.page(async (main) => {
       <label class="field">Start time *<input name="start" type="time" required></label>
       <label class="field">End time *<input name="end" type="time" required></label>
       <label class="field full">Software or other needs<textarea name="note"></textarea></label>
-    </div><div><button class="btn purple">Send request</button></div></form>
+    </div><div><button class="btn primary">Send request</button></div></form>
     <aside class="card" id="readiness"></aside></section>`;
   const form = main.querySelector("form");
   const show = () => {

@@ -9,7 +9,7 @@
     <div id="result"></div></main>`;
   const result = document.getElementById("result");
   async function show(tag) {
-    const a = await API.getAsset(tag);
+    const a = await (user ? API.getAsset(tag) : API.getPublicAsset(tag));
     result.innerHTML = html`<section class="card"><div class="head"><h2>${a.tag}</h2>${badge(a.status)}</div>
       <span>${a.type}${a.info.model ? " · " + a.info.model : ""} · Room ${a.room} · Workstation ${a.seat}</span>
       <div class="actions">${user ? html`<a class="btn primary" href="pages/labs/computer-details.html?asset=${encodeURIComponent(a.tag)}">Full details</a><a class="btn" href="pages/issues/report.html?asset=${encodeURIComponent(a.tag)}">Report an issue</a>` : html`<a class="btn primary" href="index.html">Log in to report an issue</a>`}</div></section>`;

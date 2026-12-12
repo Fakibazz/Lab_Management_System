@@ -8,6 +8,7 @@ window.seedData = function () {
     room("203", "General Computing Lab", 40, "Programming"), room("229", "Networking Lab", 40, "Networking"),
     room("802", "Computer Lab", 24, "Database Lab"), room("830", "Programming Lab", 60, "DS Lab"),
     room("831", "Computer Lab", 0, "Not assigned", { active: false }),
+    room("000", "Not set up", 0, "Not assigned", { active: false }), room("000-2", "Not set up", 0, "Not assigned", { active: false, label: "000" }),
     room("132-A", "Junior CP Lab", 30, "Competitive programming", { special: true }),
     room("132-B", "Senior CP Lab", 30, "Competitive programming", { special: true }),
     room("832", "Thesis Lab", 12, "Thesis and research", { special: true }),
@@ -34,12 +35,23 @@ window.seedData = function () {
   pc(47).lifecycle = "In maintenance";
   Object.assign(pc(16).info, { mac: "A4477-577P-65468-6876" });
 
+  // A few older machines (below the 16 GB baseline) and warranties that end soon.
+  [3, 9, 12, 18, 25, 31, 38, 44].forEach((n) => (pc(n).info.ram = "8 GB"));
+  [2, 4, 8, 10, 14, 20, 22, 26, 28].forEach((n) => (pc(n).info.warranty = day(40)));
   const now = new Date().toISOString();
   const issue = (id, tag, seat, title, category, severity) => ({
     id, tag, room: "830", seat, title, category, severity, description: title + ".", status: "Awaiting verification",
     reporter: "S-2201", reporterName: "Tanvir Ahmed", createdAt: now, log: [], files: [],
   });
   const year = new Date().getFullYear();
+
+  // A few records for the demo teacher, so that dashboard is not empty.
+  const taught = (id, tag, seat, title, category, severity) =>
+    ({ ...issue(id, tag, seat, title, category, severity), reporter: "T-1001", reporterName: "Demo Teacher" });
+  const move = (id, tags, component, to) => ({
+    id, tags, component, from: "830", to, reason: "Needed for a lab class.", date: day(3), by: "T-1001", byName: "Demo Teacher",
+    status: "Pending approval", note: "", createdAt: now,
+  });
 
   return {
     users: [
@@ -49,14 +61,28 @@ window.seedData = function () {
     ],
     rooms, assets,
     issues: [
-      issue(`PBLM-${year}-00002`, pc(6).tag, 6, "Monitor flickers intermittently", "Hardware", "Medium"),
-      issue(`PBLM-${year}-00001`, pc(34).tag, 34, "Keyboard keys not responding", "Peripheral", "Low"),
+      issue(`ISS-${year}-00002`, pc(6).tag, 6, "Monitor flickers intermittently", "Hardware", "Medium"),
+      issue(`ISS-${year}-00001`, pc(34).tag, 34, "Keyboard keys not responding", "Peripheral", "Low"),
+      taught(`ISS-${year}-00004`, pc(11).tag, 11, "Network connectivity down", "Network", "High"),
+      taught(`ISS-${year}-00003`, pc(52).tag, 52, "Projector cable not detected", "Hardware", "High"),
     ],
     history: [{ tag: pc(47).tag, at: now, by: "Nadia Rahman", action: "Sent to maintenance", note: "Does not power on." }],
     reservations: [{
       id: "RES-0001", room: "203", date: day(5), start: "10:00", end: "12:00", course: "Data Structures lab exam",
       needed: 30, note: "", teacher: "T-1001", teacherName: "Demo Teacher", status: "Pending", reason: "",
     }],
-    movements: [], recommendations: [],
+    movements: [
+      move(`MR-${year}-0002`, [pc(20).tag.replace("PC", "MON")], "Monitor", "229"),
+      move(`MR-${year}-0001`, [pc(57).tag], "PC", "802"),
+    ],
+    recommendations: [{
+      id: "REC-0002", tag: pc(3).tag, room: "830", part: "Storage", proposed: "512 GB SSD", title: "Add SSD storage to the DS Lab computers",
+      reason: "Projects and virtual machines fill the drives.", urgency: "3", by: "T-1001", byName: "Demo Teacher", status: "Submitted", response: "",
+      supporters: ["demo-1", "demo-2", "demo-3"], createdAt: now,
+    }, {
+      id: "REC-0001", tag: pc(1).tag, room: "830", part: "RAM", proposed: "16 GB RAM", title: "Upgrade Lab 3 computers to 16 GB RAM",
+      reason: "Several PCs have only 8 GB.", urgency: "4", by: "S-2201", byName: "Tanvir Ahmed", status: "Endorsed", response: "Agreed for the next purchase.",
+      supporters: Array.from({ length: 12 }, (_, i) => "demo-" + i), createdAt: now,
+    }],
   };
 };

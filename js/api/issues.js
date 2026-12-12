@@ -8,8 +8,8 @@
     must(a.lifecycle !== "Disposed", "This device has been removed from service.");
     must(data.title && data.category && data.description, "Fill in the title, category and description.");
     const issue = {
-      id: nextId(db.issues, `PBLM-${new Date().getFullYear()}-`, 5), tag: a.tag, room: a.room, seat: a.seat,
-      title: data.title, category: data.category, severity: data.severity, description: data.description, files: data.files || [],
+      id: nextId(db.issues, `ISS-${new Date().getFullYear()}-`, 5), tag: a.tag, room: a.room, seat: a.seat,
+      title: data.title, category: data.category, severity: data.severity, description: data.description, files: (data.files || []).map((f) => f.name || f), equipment: data.equipment, email: data.email,
       status: "Awaiting verification", reporter: user.id, reporterName: user.name, createdAt: new Date().toISOString(), log: [],
     };
     db.issues.unshift(issue);
@@ -35,18 +35,3 @@
     if (action === "accept" || action === "resolve") assetHelpers.record(db, issue.tag, user, `${issue.id}: ${step.to}`, note);
   });
 })();
-
-API.uploadIssueFiles = async (files) => {
-  if (!files || !files.length) return [];
-  const form = new FormData();
-  files.forEach(file => form.append("files", file));
-  const response = await fetch(CONFIG.API_URL + "/uploads/issues", { method: "POST", headers: { Authorization: "Bearer " + Session.token() }, body: form });
-  const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error((data && data.message) || "File upload failed.");
-  return data.files || [];
-};
-API.downloadIssueFile = async (id) => {
-  const response = await fetch(CONFIG.API_URL + "/files/" + encodeURIComponent(id), { headers: { Authorization: "Bearer " + Session.token() } });
-  if (!response.ok) { const data = await response.json().catch(() => null); throw new Error((data && data.message) || "Could not download attachment."); }
-  return response.blob();
-};

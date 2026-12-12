@@ -1,6 +1,6 @@
 // Every call to the server goes through endpoint(). Pages never use fetch directly.
 (function () {
-  const DB_KEY = "lms_db_v1";
+  const DB_KEY = "lms_db_v3";
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   window.DB = {
     load: () => read(DB_KEY) || window.seedData(),
@@ -28,14 +28,48 @@
       return result === undefined ? null : JSON.parse(JSON.stringify(result));
     }
     const last = args[args.length - 1];
-    const response = await fetch(CONFIG.API_URL + path(...args), {
-      method,
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + Session.token() },
-      body: method === "GET" ? undefined : JSON.stringify(typeof last === "object" ? last : {}),
-    });
+    const response = await send(method, path(...args), typeof last === "object" ? last : {});
     const data = await response.json().catch(() => null);
-    if (!response.ok) throw new Error((data && data.message) || "Request failed (" + response.status + ")");
+    if (!response.ok) {
+      // The session ended (expired, password changed or account disabled).
+      if (response.status === 401 && Session.token()) {
+        Session.clear();
+        location.href = (document.body.dataset.root || "") + "index.html";
+      }
+      const error = new Error((data && data.message) || "Request failed (" + response.status + ")");
+      error.status = response.status;
+      throw error;
+    }
     return data;
+  };
+
+  async function send(method, url, body) {
+    const headers = {};
+    if (Session.token()) headers.Authorization = "Bearer " + Session.token();
+    let payload;
+    if (method !== "GET") {
+      // Attached files are sent as a form, everything else as JSON.
+      if (body.files && body.files.some((f) => f instanceof Blob)) {
+        payload = new FormData();
+        Object.entries(body).forEach(([k, v]) => k !== "files" && payload.append(k, v));
+        body.files.forEach((f) => payload.append("files", f));
+      } else {
+        headers["Content-Type"] = "application/json";
+        payload = JSON.stringify(body);
+      }
+    }
+    try { return await fetch(CONFIG.API_URL + url, { method, headers, body: payload }); }
+    catch { throw new Error("Cannot reach the server. Check that it is running."); }
+  }
+
+  // Downloads an attachment (it needs the sign-in token, so a plain link will not work).
+  window.downloadFile = async (id, name) => {
+    const response = await send("GET", "/files/" + id);
+    if (!response.ok) throw new Error("The file could not be opened.");
+    const url = URL.createObjectURL(await response.blob());
+    const a = Object.assign(document.createElement("a"), { href: url, download: name });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   window.must = (condition, message) => { if (!condition) throw new Error(message); };
