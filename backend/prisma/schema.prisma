@@ -1,0 +1,343 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model University {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users                    User[]
+  authorizedRegistrations  AuthorizedRegistration[]
+  emailVerifications      EmailVerification[]
+  rooms                    Room[]
+  assets                   Asset[]
+  assetSubmissions         AssetRegistrationSubmission[]
+  assetChanges             AssetChangeRequest[]
+  assetHistory             AssetHistory[]
+  issues                   Issue[]
+  reservations             Reservation[]
+  movements                Movement[]
+  recommendations          Recommendation[]
+  auditLogs                AuditLog[]
+  assetSequences           AssetSequence[]
+  uploadedFiles            FileUpload[]
+}
+
+model User {
+  id                String   @id @default(cuid())
+  universityId      String
+  institutionalId  String
+  name              String
+  email             String
+  role              String
+  passwordHash      String
+  status            String   @default("ACTIVE")
+  mustChangePassword Boolean @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  university        University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, institutionalId])
+  @@unique([universityId, email])
+  @@index([universityId, role])
+}
+
+model AuthorizedRegistration {
+  id                 String   @id @default(cuid())
+  universityId       String
+  registrationId     String
+  role               String
+  institutionalEmail String
+  displayName        String?
+  status             String   @default("AVAILABLE")
+  usedAt             DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  university         University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, registrationId])
+  @@unique([universityId, institutionalEmail])
+  @@index([universityId, status])
+}
+
+model EmailVerification {
+  id               String   @id @default(cuid())
+  universityId     String
+  registrationId   String
+  name             String
+  passwordHash     String
+  email            String
+  otpHash          String
+  purpose          String   @default("SIGNUP")
+  attempts         Int      @default(0)
+  expiresAt        DateTime
+  usedAt           DateTime?
+  createdAt        DateTime @default(now())
+  university       University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, registrationId, purpose])
+}
+
+model Room {
+  id          String   @id @default(cuid())
+  universityId String
+  code        String
+  name        String
+  seats       Int      @default(0)
+  bestFor     String   @default("")
+  type        String   @default("Computer lab")
+  os          String   @default("Windows")
+  active      Boolean  @default(true)
+  special     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  university  University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, code])
+  @@index([universityId, active])
+}
+
+model AssetSequence {
+  id           String   @id @default(cuid())
+  universityId String
+  type         String
+  nextNumber   Int      @default(0)
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, type])
+}
+
+model Asset {
+  id              String   @id @default(cuid())
+  universityId    String
+  tag             String
+  type            String
+  room            String
+  seat            Int      @default(0)
+  lifecycle       String?
+  info            Json     @default("{}")
+  connections     Json     @default("{}")
+  software        Json     @default("[]")
+  serial          String?
+  manufacturer    String?
+  model           String?
+  approvedAt      DateTime @default(now())
+  approvedBy      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  university      University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, tag])
+  @@unique([universityId, serial])
+  @@index([universityId, room, type])
+}
+
+model AssetRegistrationSubmission {
+  id            String   @id @default(cuid())
+  universityId  String
+  tag           String
+  type          String
+  room          String
+  seat          Int
+  info          Json     @default("{}")
+  serial        String?
+  manufacturer  String?
+  model         String?
+  submittedBy   String
+  submittedByName String
+  status        String   @default("PENDING")
+  reviewNote    String?
+  reviewedBy    String?
+  reviewedAt    DateTime?
+  createdAt     DateTime @default(now())
+  university    University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, tag])
+  @@index([universityId, status])
+}
+
+model AssetChangeRequest {
+  id           String   @id @default(cuid())
+  universityId String
+  assetTag     String
+  requestedBy  String
+  payload      Json
+  status       String   @default("PENDING")
+  note         String?
+  reviewedBy   String?
+  reviewedAt   DateTime?
+  createdAt    DateTime @default(now())
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, status])
+}
+
+model AssetHistory {
+  id           String   @id @default(cuid())
+  universityId String
+  tag          String
+  at           DateTime @default(now())
+  by           String
+  action       String
+  note         String   @default("")
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, tag, at])
+}
+
+model Issue {
+  id           String   @id
+  universityId String
+  tag          String
+  room         String
+  seat         Int
+  title        String
+  category     String
+  requestType  String   @default("INCIDENT")
+  severity     String
+  description  String
+  files        Json     @default("[]")
+  status       String   @default("Awaiting verification")
+  reporter     String
+  reporterName String
+  assignedTo   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  logs         IssueLog[]
+  attachments  FileUpload[]
+
+  @@index([universityId, status, createdAt])
+  @@index([universityId, tag])
+}
+
+model IssueLog {
+  id        String   @id @default(cuid())
+  issueId   String
+  at        DateTime @default(now())
+  by        String
+  status    String
+  note      String   @default("")
+  issue     Issue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  @@index([issueId, at])
+}
+
+model Reservation {
+  id           String   @id
+  universityId String
+  room         String
+  date         String
+  start        String
+  end          String
+  course       String
+  needed       Int
+  note         String   @default("")
+  teacher      String
+  teacherName  String
+  status       String   @default("Pending")
+  reason       String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, room, date, status])
+}
+
+model Movement {
+  id           String   @id
+  universityId String
+  from         String
+  to           String
+  tags         Json
+  reason       String
+  date         String
+  type         String
+  by           String
+  byName       String
+  status       String   @default("Pending approval")
+  note         String   @default("")
+  sourceConfirmedAt DateTime?
+  receivedConfirmedAt DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, status, createdAt])
+}
+
+model Recommendation {
+  id           String   @id
+  universityId String
+  tag          String
+  room         String
+  part         String
+  proposed     String
+  specs        String   @default("")
+  compatibility String @default("")
+  quantity     Int      @default(1)
+  urgency      String   @default("3")
+  reason       String
+  benefit      String   @default("")
+  by           String
+  byName       String
+  status       String   @default("Submitted")
+  response     String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  supports     RecommendationSupport[]
+
+  @@index([universityId, status, createdAt])
+}
+
+model RecommendationSupport {
+  id               String   @id @default(cuid())
+  recommendationId String
+  userId           String
+  createdAt        DateTime @default(now())
+  recommendation   Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+
+  @@unique([recommendationId, userId])
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  universityId String
+  actorId      String
+  actorName    String
+  action       String
+  entityType   String
+  entityId     String
+  details      Json     @default("{}")
+  createdAt    DateTime @default(now())
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId, createdAt])
+}
+
+model FileUpload {
+  id           String   @id @default(cuid())
+  universityId String
+  storedName   String
+  originalName String
+  mimeType     String
+  size         Int
+  uploadedBy   String
+  issueId      String?
+  createdAt    DateTime @default(now())
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  issue        Issue? @relation(fields: [issueId], references: [id], onDelete: SetNull)
+
+  @@index([universityId, createdAt])
+  @@index([issueId])
+}

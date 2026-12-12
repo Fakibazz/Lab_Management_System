@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign-up | Lab Management System</title>
+    <link rel="stylesheet" href="css/signup.css" />
+    <link rel="stylesheet" href="css/auth.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="welcome">
+          <p>Welcome to</p>
+          <h1>Lab Management System</h1>
+        </div>
+        <form class="signup-card" method="post">
+          <h2>Sign up</h2>
+          <div id="registrationFields">
+            <input type="text" name="name" placeholder="Enter your full name" aria-label="Your name" required />
+            <label class="field-label" for="universityCode">University</label>
+            <select name="universityCode" id="universityCode" aria-label="University" required>
+              <option value="">Loading universities...</option>
+            </select>
+            <input type="text" name="registrationId" placeholder="University registration ID" aria-label="University registration ID" required />
+            <p class="small-note">Your role and institutional email are retrieved from the university's approved registration list. You cannot choose or change them.</p>
+            <input type="password" name="password" placeholder="Create a password (minimum 8 characters)" aria-label="Password" minlength="8" required />
+            <input type="password" name="confirm-password" placeholder="Confirm your password" aria-label="Confirm password" required />
+            <label class="terms">
+              <input type="checkbox" name="terms" required />
+              <span>I agree to the <a href="terms.html">Terms and Conditions</a></span>
+            </label>
+          </div>
+          <div id="otpFields" hidden>
+            <p id="otpHelp" class="small-note">Enter the verification code sent to your institutional email.</p>
+            <input type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6 digit OTP" aria-label="Email verification code" required />
+          </div>
+          <button type="submit" id="submitBtn">Continue</button>
+          <p class="login-text">Already have an account? <a href="index.html">Log in</a></p>
+        </form>
+      </section>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/mock/seed.js"></script>
+    <script src="js/api/client.js"></script>
+    <script src="js/api/auth.js"></script>
+    <script src="js/api/assets.js"></script>
+    <script src="js/api/issues.js"></script>
+    <script src="js/api/requests.js"></script>
+    <script src="js/components/ui.js"></script>
+    <script src="js/components/layout.js"></script>
+    <script src="js/pages/signup.js"></script>
+  </body>
+</html>
