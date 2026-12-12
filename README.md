@@ -1,10 +1,10 @@
 # Laboratory Management System V1
 
-A web-based Laboratory Management System designed to manage university laboratories, computers, equipment, maintenance issues, and room reservations.
+A web-based system for managing university laboratories, computers, equipment, maintenance issues, and room reservations.
 
 ## Technologies Used
 
-- **Frontend:** HTML, CSS, Vanilla JavaScript
+- **Frontend:** HTML, CSS, JavaScript
 - **Backend:** Node.js, Express.js
 - **Database:** PostgreSQL
 - **ORM:** Prisma
@@ -13,81 +13,85 @@ A web-based Laboratory Management System designed to manage university laborator
 ## Features
 
 - Role-based authentication and registration
-- University Main Admin dashboard
-- Student, Teacher, and Lab Assistant management
+- Admin dashboard and user management
 - Laboratory room management
 - Computer and equipment inventory
 - Equipment movement tracking
-- Issue reporting and maintenance management
-- Room reservation system
+- Issue reporting and maintenance
+- Room reservations
 - Hardware upgrade recommendations
 - Email OTP verification
-- File attachments for issue reports
 
 ## Installation & Setup
 
-**Requirements:** Node.js 20+, Docker Desktop, and Git.
+**Requirements:** Node.js 20+, Docker Desktop, Git.
 
-1. Clone the repository:
+```bash
+git clone https://github.com/Fakibazz/Lab_Management_System.git
+cd Lab_Management_System/backend
+```
 
-   ```bash
-   git clone https://github.com/Fakibazz/Lab_Management_System.git
-   ```
+Configure environment variables:
 
-2. Navigate to the backend:
+```powershell
+Copy-Item .env.example .env
+```
 
-   ```bash
-   cd Lab_Management_System/backend
-   ```
+Install dependencies and initialize the database:
 
-3. Configure environment variables:
+```bash
+npm install
+docker compose up -d
+npx prisma generate
+npm run db:push
+npm run db:seed
+npm start
+```
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+Open: http://localhost:3000
 
-4. Install dependencies:
+## Demo Login Credentials
 
-   ```bash
-   npm install
-   ```
+### Main Admin
 
-5. Start PostgreSQL:
-
-   ```bash
-   docker compose up -d
-   ```
-
-6. Initialize the database:
-
-   ```bash
-   npx prisma generate
-   npm run db:push
-   npm run db:seed
-   ```
-
-7. Start the application:
-
-   ```bash
-   npm start
-   ```
-
-8. Open in your browser:
-
-   ```text
-   http://localhost:3000
-   ```
-
-## Demo Admin Account
-
-| Field | Value |
+| Field | Credentials |
 |---|---|
 | University | Demo University |
 | University Code | DEMO |
-| Admin ID | ADMIN001 |
+| User ID | ADMIN001 |
 | Password | Admin@12345 |
 
-*The admin must change the password on first login.*
+**Note:** The Main Admin must change the password on first login.
+
+### Authorized Registration Accounts
+
+These are approved registration records, not pre-created login accounts. Users must register with their ID and verify their institutional email through OTP.
+
+| Role | Registration ID | Email |
+|---|---|---|
+| Student | `2023831022` | `2023831022@demo-university.edu` |
+| Student | `2023831023` | `2023831023@demo-university.edu` |
+| Student | `2023831024` | `2023831024@demo-university.edu` |
+| Teacher | `TCH001` | `teacher1@demo-university.edu` |
+| Teacher | `TCH002` | `teacher2@demo-university.edu` |
+| Lab Assistant | `LAB001` | `lab1@demo-university.edu` |
+| Lab Assistant | `LAB002` | `lab2@demo-university.edu` |
+
+Users create their own passwords during registration.
+
+**OTP:** If SMTP is not configured, the OTP will appear in the backend terminal.
+
+## Useful Commands
+
+```bash
+npm start                 # Start application
+npm run db:push           # Update database schema
+npm run db:seed           # Seed demo data
+npm run db:studio         # Open Prisma Studio
+docker compose up -d      # Start PostgreSQL
+```
+
+Health Check: http://localhost:3000/api/health
 
 ## Project Structure
 
@@ -97,22 +101,19 @@ Lab_Management_System/
 │   ├── prisma/
 │   ├── src/
 │   ├── uploads/
-│   ├── .env.example
 │   └── package.json
 ├── frontend/
 └── README.md
 ```
 
-*Actual folder structure may vary.*
-
 ## Important
 
-- Configure SMTP for email OTP verification.
+- Configure SMTP for email verification.
 - Change the default JWT secret before deployment.
-- Replace demo credentials and registration data before production use.
-- Use HTTPS and regular database backups in production.
+- Replace demo credentials and registration data before production.
+- Use HTTPS and regular database backups.
 
 ---
 
 **Laboratory Management System V1**  
-Developed for university laboratory management.
+University Laboratory Management Solution.
